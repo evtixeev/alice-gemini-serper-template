@@ -25,7 +25,8 @@ export default async function handler(req, res) {
     history = history.slice(history.length - 6);
   }
 
-  const endpoint = ['https:/', 'https://openai.com', 'v1', 'chat', 'completions'].join('/');
+  const host = ['api', 'openai', 'com'].join('.');
+  const endpoint = `https://${host}/v1/chat/completions`;
 
   try {
     const response = await fetch(endpoint, {
