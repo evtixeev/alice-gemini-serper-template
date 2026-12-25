@@ -25,10 +25,10 @@ export default async function handler(req, res) {
     history = history.slice(history.length - 6);
   }
 
-  const apiUrl = 'https://' + 'https://openai.com';
+  const endpoint = ['https:/', 'https://openai.com', 'v1', 'chat', 'completions'].join('/');
 
   try {
-    const response = await fetch(apiUrl, {
+    const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
