@@ -25,8 +25,10 @@ export default async function handler(req, res) {
     history = history.slice(history.length - 6);
   }
 
+  const apiUrl = 'https://' + 'https://openai.com';
+
   try {
-    const response = await fetch('https://openai.com', {
+    const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -48,7 +50,7 @@ export default async function handler(req, res) {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error?.message || 'OpenAI API Error');
+      throw new Error(data.error?.message || `HTTP ${response.status}`);
     }
 
     const reply = data.choices?.[0]?.message?.content || 'Не удалось получить ответ от ChatGPT.';
@@ -64,12 +66,11 @@ export default async function handler(req, res) {
       session_state: { history },
     });
   } catch (error) {
-    console.error('OpenAI Error:', error);
     return res.status(200).json({
       version,
       session,
       response: {
-        text: 'Ошибка при обращении к ChatGPT. Проверь ключ или баланс API.',
+        text: `Ошибка OpenAI: ${error.message}`,
         end_session: false,
       },
       session_state: { history },
